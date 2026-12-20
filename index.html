@@ -1,0 +1,3745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Compare salt water, diluted milk, and sand in water by filtering, settling, and shining light through them.">
+
+<title>Mixtures Lab — Solution, Colloid and Suspension</title>
+
+<style>
+:root {
+  color-scheme: light dark;
+  --background: #fff;
+  --foreground: #1a1c1f;
+  --muted: #536476;
+  --viz-series-1: #339cff;
+  --viz-series-6: #3ab9b1;
+  --orange: #e25507;
+  --yellow: #ffc300;
+  --red: #e02e2a;
+  --line: #d4dfe5;
+  --wash: #f1f7fb;
+  --accent: #075a9e;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root {
+    --background: #181818;
+    --foreground: #fff;
+    --muted: #b7c7d6;
+    --viz-series-1: #83c3ff;
+    --viz-series-6: #5ac3c2;
+    --orange: #fb6a22;
+    --yellow: #ffd240;
+    --red: #ff6764;
+    --line: #454b56;
+    --wash: #202c36;
+    --accent: #96d2ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: 16px/1.45 system-ui, sans-serif;
+}
+
+main {
+  max-width: 934px;
+  margin: auto;
+  padding: clamp(12px,3vw,32px) clamp(12px,2vw,24px);
+}
+
+header, nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+header {
+  justify-content: space-between;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+
+h1,h2,h3,p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(24px,4vw,30px);
+  letter-spacing: -.04em;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+.btn,.form-select {
+  color: inherit;
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 8px 13px;
+  font: 500 14px/1.3 system-ui,sans-serif;
+  min-height: 38px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover,.form-select:hover {
+  background: var(--wash);
+  border-color: var(--accent);
+}
+
+.btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--background);
+  border-color: transparent;
+}
+
+.btn-primary {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: transparent;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+}
+
+input,select,button {
+  font: inherit;
+}
+
+.form-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-range {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--accent);
+  min-height: 38px;
+  cursor: pointer;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--viz-series-1);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  white-space: nowrap;
+}
+
+.text-small {
+  font-size: 14px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-muted,.sample-name,.detail,footer {
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  font-size: 14px;
+  margin: 20px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+#mixture-bench {
+  container-type: inline-size;
+  --bench: var(--viz-series-1);
+  --aqua: var(--viz-series-6);
+}
+
+#mixture-bench [hidden] {
+  display: none !important;
+}
+
+#mixture-bench .modebar {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+#mixture-bench .samples {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+
+#mixture-bench .samples::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    transparent 2%,
+    color-mix(in srgb,var(--bench) 4%,transparent) 36%,
+    color-mix(in srgb,var(--aqua) 7%,transparent) 68%,
+    color-mix(in srgb,var(--bench) 8%,transparent) 74%,
+    color-mix(in srgb,var(--foreground) 5%,transparent) 76%,
+    transparent 92%
+  );
+}
+
+#mixture-bench section {
+  min-width: 0;
+}
+
+#mixture-bench h3 {
+  font-size: clamp(13px,2.4cqw,18px);
+  line-height: 1.3;
+}
+
+#mixture-bench .sample-name {
+  margin: 2px 0 6px;
+}
+
+#mixture-bench canvas {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 284px;
+  aspect-ratio: 280 / 412;
+}
+
+#mixture-bench .readout {
+  padding: 4px 3px 0;
+}
+
+#mixture-bench .result {
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+#mixture-bench .detail {
+  margin-top: 2px;
+}
+
+#mixture-bench .transport {
+  display: grid;
+  grid-template-columns:
+    minmax(5.35em,max-content)
+    minmax(42px,1fr)
+    max-content;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0 8px;
+  justify-items: start;
+}
+
+#mixture-bench .steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#mixture-bench .note {
+  text-align: center;
+  margin-top: 12px;
+}
+
+#mixture-bench .focus {
+  display: none;
+}
+
+@media(pointer:coarse) {
+  .btn,.form-select,.form-range {
+    min-height: 44px;
+  }
+}
+
+@media(max-width:450px) {
+  .btn {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+
+  .text-small {
+    font-size: 12px;
+  }
+}
+
+@container (max-width:555px) {
+  #mixture-bench .modebar {
+    justify-content: center;
+  }
+
+  #mixture-bench .readout,
+  #mixture-bench .sample-name {
+    font-size: 13px;
+  }
+
+  #mixture-bench .samples[data-view="all"] .result {
+    min-height: 2.7em;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  #mixture-bench .samples[data-view="all"] .detail {
+    min-height: 2.75em;
+  }
+
+  #mixture-bench .samples {
+    margin-top: 12px;
+  }
+
+  #mixture-bench .steps {
+    gap: 5px;
+  }
+
+  #mixture-bench .transport {
+    gap: 8px;
+  }
+
+  #mixture-bench .focus {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 9px;
+  }
+
+  #mixture-bench .samples[data-view]:not([data-view="all"]) {
+    grid-template-columns: 1fr;
+  }
+
+  #mixture-bench .samples[data-view]:not([data-view="all"])
+  section:not(.focused) {
+    display: none;
+  }
+
+  #mixture-bench .samples[data-view]:not([data-view="all"]) h3 {
+    font-size: 17px;
+  }
+
+  #mixture-bench .samples[data-view]:not([data-view="all"]) canvas {
+    max-width: 232px;
+  }
+}
+
+@container (max-width:428px) {
+  #mixture-bench .modebar,
+  #mixture-bench .steps {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    justify-items: center;
+  }
+
+  #mixture-bench .sample-name,
+  #mixture-bench .detail {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+  <h1>Mixtures Lab</h1>
+</header>
+
+<noscript>
+  Please enable JavaScript to play the simulation.
+</noscript>
+
+<div id="mixture-bench">
+
+  <!-- Experiment selection -->
+
+  <div class="modebar" role="group" aria-label="Experiment">
+
+    <button type="button" class="btn" aria-pressed="true">
+      Filtration
+    </button>
+
+    <button type="button" class="btn" aria-pressed="false">
+      Freshly mixed
+    </button>
+
+    <button type="button" class="btn" aria-pressed="false">
+      Let stand
+    </button>
+
+    <button type="button" class="btn" aria-pressed="false">
+      Shine light
+    </button>
+
+  </div>
+
+  <!-- Mobile sample selection -->
+
+  <label class="focus form-label">
+    View
+
+    <select class="form-select" aria-label="Sample view">
+      <option value="all">All three samples</option>
+      <option value="0">True solution</option>
+      <option value="1">Colloid</option>
+      <option value="2">Suspension</option>
+    </select>
+
+  </label>
+
+  <!-- Laboratory samples -->
+
+  <div class="samples" data-view="all">
+
+    <section>
+      <h3>True solution</h3>
+
+      <div class="sample-name text-small">
+        Salt water
+      </div>
+
+      <canvas
+        width="560"
+        height="824"
+        aria-hidden="true">
+      </canvas>
+
+      <div class="readout">
+        <div class="result"></div>
+        <div class="text-small detail"></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Colloid</h3>
+
+      <div class="sample-name text-small">
+        Diluted milk
+      </div>
+
+      <canvas
+        width="560"
+        height="824"
+        aria-hidden="true">
+      </canvas>
+
+      <div class="readout">
+        <div class="result"></div>
+        <div class="text-small detail"></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Suspension</h3>
+
+      <div class="sample-name text-small">
+        Sand in water
+      </div>
+
+      <canvas
+        width="560"
+        height="824"
+        aria-hidden="true">
+      </canvas>
+
+      <div class="readout">
+        <div class="result"></div>
+        <div class="text-small detail"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Animation controls -->
+
+  <div class="transport">
+
+    <button
+      class="btn btn-primary"
+      type="button"
+      id="mx-play">
+      Pause
+    </button>
+
+    <label for="mx-time" class="sr-only">
+      Animation time in seconds
+    </label>
+
+    <input
+      class="form-range"
+      type="range"
+      id="mx-time"
+      min="0"
+      max="20"
+      step="0.05"
+      value="0">
+
+    <span
+      class="text-small tabular-nums"
+      id="mx-clock">
+      0:00 / 0:20
+    </span>
+
+  </div>
+
+  <!-- Filtration steps -->
+
+  <div
+    role="group"
+    aria-label="Play one filtration step at a time"
+    class="steps">
+
+    <button type="button" class="btn" aria-pressed="true">
+      1. Fit paper
+    </button>
+
+    <button type="button" class="btn" aria-pressed="false">
+      2. Pour
+    </button>
+
+    <button type="button" class="btn" aria-pressed="false">
+      3. Drain
+    </button>
+
+    <button type="button" class="btn" aria-pressed="false">
+      4. Compare
+    </button>
+
+  </div>
+
+  <div class="note text-muted text-small"></div>
+
+  <div
+    class="sr-only"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true">
+  </div>
+
+  <span class="swatch" hidden></span>
+
+</div>
+
+<script>
+(()=>{
+'use strict'
+
+// ====================================================
+// 1. APPLICATION SETUP
+// ====================================================
+
+const root = document.getElementById('mixture-bench')
+
+const q = s => root.querySelector(s)
+const all = s => Array.from(root.querySelectorAll(s))
+
+const modes = all('.modebar button')
+const stepKeys = all('.steps button')
+const play = q('#mx-play')
+const timeline = q('#mx-time')
+const clock = q('#mx-clock')
+
+const sections = all('section')
+const screens = all('canvas')
+const results = all('.result')
+const details = all('.detail')
+const view = q('select')
+
+const contexts = screens.map(el => el.getContext('2d'))
+
+const PI = Math.PI
+const TAU = 2 * PI
+const cos = Math.cos
+const sin = Math.sin
+const sqrt = Math.sqrt
+const abs = Math.abs
+const min = Math.min
+const max = Math.max
+
+const clamp = x => min(1,max(0,x))
+const mix = (a,b,p) => a+(b-a)*p
+const frac = x => x-Math.floor(x)
+
+const unit = (a,b,x) => clamp((x-a)/(b-a))
+const ease = x => x*x*(3-2*x)
+
+const smooth = (a,b,x) =>
+  ease(unit(a,b,x))
+
+const interp = (a,b,u) =>
+  a.map((v,j) => Math.round(mix(v,b[j],clamp(u))))
+
+const rgb = a => 'rgb('+a.join(',')+')'
+
+const blend = (a,b,k) =>
+  rgb(interp(a,b,k))
+
+// Filtration step boundaries in seconds.
+
+const times = [0,3,10,17,20]
+
+// Duration of each experiment.
+
+const durations = [20,7,8,6]
+
+let mode = 0
+let t = 0
+let playing = true
+let stopAt = 20
+let visible = true
+let raf = 0
+let last = null
+let phase = -1
+
+let c
+let hi,lo,metal,ice,water,cream
+let ochre,earth,laser,cyan,base
+let shadow,bright,dark,sheet,sandTile
+
+const seeds = []
+const layers = new Map()
+
+let density = 2
+let seed = 34812
+
+// Reproducible random positions for particles.
+
+function random(){
+  seed = (Math.imul(1664525,seed)+1013904223)>>>0
+  return seed/4294967296
+}
+
+for(let j=0;j<780;j++){
+  seeds.push([
+    random(),
+    random(),
+    random(),
+    random(),
+    random()
+  ])
+}
+
+// ====================================================
+// 2. COLOR SYSTEM
+// ====================================================
+
+function color(name){
+
+  const el = q('.swatch')
+
+  el.style.color = 'var(--'+name+')'
+
+  const probe = document
+    .createElement('canvas')
+    .getContext('2d',{willReadFrequently:true})
+
+  probe.fillStyle = getComputedStyle(el).color
+
+  probe.fillRect(0,0,1,1)
+
+  return Array.from(
+    probe.getImageData(0,0,1,1).data.slice(0,3)
+  )
+}
+
+function palette(){
+
+  layers.clear()
+
+  base = color('background')
+
+  const ink = color('foreground')
+  const blue = color('viz-series-1')
+  const gold = color('yellow')
+  const orange = color('orange')
+
+  cyan = color('viz-series-6')
+
+  dark = base[1]<ink[1]
+
+  hi = (dark ? ink : base).map(v => min(255,v+10))
+
+  lo = (dark ? base : ink).map(v => Math.floor(v*.59))
+
+  metal = interp(
+    interp(lo,hi,dark ? .39 : .28),
+    blue,.12
+  )
+
+  ice = interp(interp(hi,blue,.17),cyan,.04)
+
+  water = interp(interp(hi,blue,.41),cyan,.24)
+
+  cream = interp(hi,gold,dark ? .105 : .055)
+
+  ochre = interp(interp(gold,orange,.47),metal,.2)
+
+  earth = interp(interp(orange,gold,.26),lo,.62)
+
+  laser = color('red')
+
+  bright = rgb(hi)
+  shadow = rgb(lo)
+
+  makeTextures()
+}
+
+// ====================================================
+// 3. CANVAS DRAWING UTILITIES
+// ====================================================
+
+function stops(g,list){
+  list.forEach(([p,v]) => g.addColorStop(p,v))
+  return g
+}
+
+function grad(x,y,X,Y,list){
+  return stops(
+    c.createLinearGradient(x,y,X,Y),
+    list
+  )
+}
+
+function across(x,X,list){
+  return grad(x,0,X,0,list)
+}
+
+function along(y,Y,list){
+  return grad(0,y,0,Y,list)
+}
+
+function halo(x,y,r,list){
+  return stops(
+    c.createRadialGradient(x,y,0,x,y,r),
+    list
+  )
+}
+
+function paint(p,f,a=1,s=null,w=1){
+
+  c.globalAlpha = clamp(a)
+
+  if(f){
+    c.fillStyle = f
+    c.fill(p)
+  }
+
+  if(s){
+    c.strokeStyle = s
+    c.lineWidth = w
+    c.stroke(p)
+  }
+
+  c.globalAlpha = 1
+}
+
+function path(d,f,a,s,w){
+  paint(new Path2D(d),f,a,s,w)
+}
+
+function stroke(d,col,w=1,a=1){
+  path(d,null,a,col,w)
+}
+
+function disk(x,y,rx,ry,f,a=1,s,w){
+
+  const p = new Path2D()
+
+  p.ellipse(
+    x,y,
+    max(0,rx),
+    max(0,ry),
+    0,0,TAU
+  )
+
+  paint(p,f,a,s,w)
+}
+
+function box(x,y,w,h,f,a=1,r=0,s=null,l=1){
+
+  const p = new Path2D()
+
+  p.roundRect(x,y,w,h,r)
+
+  paint(p,f,a,s,l)
+}
+
+function rule(x,y,X,Y,col,w,a){
+
+  c.globalAlpha = a
+
+  c.beginPath()
+  c.moveTo(x,y)
+  c.lineTo(X,Y)
+
+  c.lineWidth = w
+  c.strokeStyle = col
+
+  c.stroke()
+
+  c.globalAlpha = 1
+}
+
+function place(x,y,k=1,rot=0){
+
+  c.save()
+  c.translate(x,y)
+
+  if(rot){
+    c.rotate(rot)
+  }
+
+  if(k!==1){
+    c.scale(k,k)
+  }
+}
+
+function done(){
+  c.restore()
+}
+
+function crop(p){
+
+  c.save()
+
+  c.clip(
+    typeof p==='string' ? new Path2D(p) : p
+  )
+}
+
+// Cache static glass surfaces and laboratory equipment.
+
+function layer(key,x,y,w,h,draw){
+
+  const id = key+'@'+density
+
+  let tile = layers.get(id)
+
+  if(!tile){
+
+    const old = c
+
+    tile = document.createElement('canvas')
+
+    tile.width = w*density
+    tile.height = h*density
+
+    c = tile.getContext('2d')
+
+    c.scale(density,density)
+    c.translate(-x,-y)
+
+    c.lineCap = 'round'
+    c.lineJoin = 'round'
+
+    draw()
+
+    c = old
+
+    layers.set(id,tile)
+  }
+
+  c.drawImage(tile,x,y,w,h)
+}
+
+function sheen(x,y,rx,ry,col,alpha){
+
+  place(x,y)
+
+  c.scale(rx,ry)
+
+  const g = halo(0,0,1,[
+    [0,col],
+    [1,'transparent']
+  ])
+
+  disk(0,0,1,1,g,alpha)
+
+  done()
+}
+
+// ====================================================
+// 4. FILTER PAPER AND SAND TEXTURES
+// ====================================================
+
+function makeTextures(){
+
+  const old = c
+
+  function tile(){
+
+    const el = document.createElement('canvas')
+
+    el.width = 360
+    el.height = 230
+
+    c = el.getContext('2d')
+
+    c.scale(2,2)
+
+    return el
+  }
+
+  sheet = tile()
+
+  for(let [u,v,z,k,h] of seeds){
+
+    rule(
+      180*u,
+      115*v,
+      180*u+(k-.5)*9,
+      115*v+(z-.5)*8,
+      h>.55 ? shadow : bright,
+      .3+h*.5,
+      .08+.09*k
+    )
+  }
+
+  sandTile = tile()
+
+  box(0,0,180,115,blend(earth,ochre,.55))
+
+  for(let j=0;j<9;j++){
+
+    for(let [u,v,z,k,h] of seeds){
+
+      const x = frac(u+j*.37)*180
+      const y = frac(v+j*.621)*115
+
+      disk(
+        x,y,
+        .46+k*1.36,
+        .4+z*.9,
+        grainColor(h),
+        .97
+      )
+    }
+  }
+
+  c = old
+}
+
+function grainColor(u){
+
+  return u<.65
+    ? blend(earth,ochre,u*1.4)
+    : blend(ochre,cream,(u-.65)*2.3)
+}
+
+// ====================================================
+// 5. METALLIC LABORATORY STAND
+// ====================================================
+
+function steel(x,w){
+
+  return across(x,x+w,[
+    [0,shadow],
+    [.09,rgb(metal)],
+    [.28,blend(metal,hi,.84)],
+    [.39,bright],
+    [.55,blend(metal,hi,.5)],
+    [.72,rgb(metal)],
+    [.88,blend(metal,lo,.7)],
+    [1,blend(metal,hi,.44)]
+  ])
+}
+
+function apparatusBack(){
+
+  sheen(150,392,142,17,shadow,dark ? .84 : .21)
+
+  path(
+    'M46 379 Q45 376 50 375 L223 364 L262 372 L264 382 L257 387 L65 394 L46 389 Z',
+    along(370,395,[
+      [0,rgb(metal)],
+      [.42,shadow],
+      [1,rgb(metal)]
+    ]),
+    .98,shadow,.8
+  )
+
+  path(
+    'M46 379 L221 365 L262 372 L254 377 L65 387 Z',
+    grad(44,378,250,367,[
+      [0,rgb(metal)],
+      [.61,blend(metal,hi,.46)],
+      [1,rgb(metal)]
+    ]),
+    1,rgb(metal),1
+  )
+
+  rule(65,387,253,377,bright,.75,.66)
+
+  box(241,365,20,10,steel(241,20),1,2)
+
+  disk(251,365,10,2.7,rgb(metal))
+
+  box(246,43,10,325,steel(246,10),1,3)
+
+  disk(
+    251,44,5,1.5,
+    blend(hi,metal,.16),
+    1,rgb(metal),.55
+  )
+
+  rule(248,46,248,361,bright,.9,.66)
+
+  sheen(140,392,101,15,shadow,dark ? .94 : .37)
+}
+
+function clampBack(y){
+
+  place(0,y)
+
+  box(
+    184,-4,71,8,
+    along(-4,4,[
+      [0,rgb(metal)],
+      [.26,bright],
+      [.55,rgb(metal)],
+      [1,shadow]
+    ]),
+    1,1
+  )
+
+  box(238,-13,24,26,steel(238,24),1,4,shadow,.55)
+
+  box(
+    226,-8,21,16,
+    along(-8,8,[
+      [0,rgb(metal)],
+      [.3,blend(metal,hi,.74)],
+      [.66,rgb(metal)],
+      [1,shadow]
+    ]),
+    1,3
+  )
+
+  disk(
+    250,0,8.6,8.6,
+    blend(lo,metal,.6),
+    1,shadow,.5
+  )
+
+  disk(250,0,5.7,5.7,steel(244,11))
+
+  path(
+    'M246 1 L250 -5 L255 -2 L255 3 L249 5 Z',
+    rgb(metal),1,shadow,.55
+  )
+
+  box(261,-2.4,9,4.8,steel(261,8))
+
+  box(267,-8,5,16,rgb(metal),1,2,shadow,.7)
+
+  disk(
+    140,0,50,7,
+    null,.94,
+    blend(lo,metal,.74),6
+  )
+
+  disk(
+    140,-1,50,7,
+    null,.85,
+    blend(metal,hi,.45),1.6
+  )
+
+  done()
+}
+
+function clampFront(y){
+
+  place(0,y)
+
+  const curve = 'M90 0 A50 7 0 0 0 190 0'
+
+  stroke(curve,shadow,6.4,.96)
+
+  stroke(
+    curve,
+    across(90,190,[
+      [0,rgb(metal)],
+      [.21,blend(metal,hi,.8)],
+      [.5,rgb(metal)],
+      [.74,shadow],
+      [1,rgb(metal)]
+    ]),
+    4
+  )
+
+  stroke(
+    'M90 -1 A50 7 0 0 0 190 -1',
+    bright,.8,.7
+  )
+
+  done()
+}
+
+// ====================================================
+// 6. GLASS AND LIQUID MATERIALS
+// ====================================================
+
+function glass(x,X){
+
+  return across(x,X,[
+    [0,blend(metal,lo,.15)],
+    [.025,rgb(metal)],
+    [.053,bright],
+    [.096,blend(ice,metal,.45)],
+    [.16,bright],
+    [.25,rgb(ice)],
+    [.54,blend(ice,metal,.13)],
+    [.77,bright],
+    [.88,blend(ice,metal,.4)],
+    [.936,bright],
+    [.977,rgb(metal)],
+    [1,rgb(ice)]
+  ])
+}
+
+function lip(x,y,r,h,front=false){
+
+  const p = new Path2D()
+
+  p.ellipse(
+    x,y,r,h,0,
+    front ? 0 : PI,
+    front ? PI : TAU
+  )
+
+  paint(p,null,.83,blend(metal,base,.24),3.3)
+  paint(p,null,.95,steel(x-r,2*r),1.85)
+  paint(p,null,.83,bright,.8)
+}
+
+function liquid(i,x,X){
+
+  const b = i===0
+    ? water
+    : i===1
+      ? cream
+      : interp(ochre,cream,.55)
+
+  const mid = interp(
+    b,hi,
+    i===0 ? .46 : .08
+  )
+
+  const sh = interp(
+    b,
+    i===2 ? earth : metal,
+    i===1 ? .3 : .42
+  )
+
+  return across(x,X,[
+    [0,rgb(sh)],
+    [.055,blend(sh,b,.77)],
+    [.17,blend(mid,hi,.36)],
+    [.39,rgb(mid)],
+    [.71,rgb(b)],
+    [.89,blend(b,sh,.5)],
+    [.96,blend(b,hi,.32)],
+    [1,rgb(sh)]
+  ])
+}
+
+function surface(i,x,y,r,ry,k=1){
+
+  const b = i===0
+    ? water
+    : i===1
+      ? cream
+      : interp(ochre,cream,.4)
+
+  disk(
+    x,y,r,ry,
+    along(y-ry,y+ry,[
+      [0,blend(b,metal,.39)],
+      [.22,blend(b,hi,.45)],
+      [.86,rgb(b)],
+      [1,blend(b,metal,.24)]
+    ]),
+    k,blend(b,metal,.53),.86
+  )
+
+  disk(
+    x-r*.2,
+    y-ry*.34,
+    r*.54,
+    ry*.24,
+    bright,
+    k*.41
+  )
+
+  disk(
+    x+r*.63,
+    y+ry*.28,
+    r*.22,
+    ry*.1,
+    bright,
+    k*.88
+  )
+}
+
+// ====================================================
+// 7. POURING AND LIQUID FLOW CALCULATIONS
+// ====================================================
+
+// Approximate the volume of liquid remaining in a tilted
+// cylindrical beaker using vertical integration.
+
+const air = 20
+const depth = 90
+const diameter = 88
+
+const lipAngle = Math.atan(air/44)
+
+const tiltTable = []
+
+for(let j=0;j<=540;j++){
+
+  const angle = mix(lipAngle,PI/2,j/540)
+
+  let sum = 0
+  let norm = 0
+
+  for(let k=0;k<180;k++){
+
+    const x = (k+.5)/180
+
+    const weight = sqrt(x*(1-x))
+
+    sum += weight*max(
+      0,
+      depth-diameter*x*Math.tan(angle)
+    )
+
+    norm += weight*(depth-air)
+  }
+
+  tiltTable.push([1-sum/norm,angle])
+}
+
+function tilt(p){
+
+  let a = 0
+  let b = tiltTable.length-1
+
+  while(b-a>1){
+
+    const m = (a+b)>>1
+
+    if(tiltTable[m][0]<p){
+      a = m
+    }else{
+      b = m
+    }
+  }
+
+  return mix(
+    tiltTable[a][1],
+    tiltTable[b][1],
+    unit(
+      tiltTable[a][0],
+      tiltTable[b][0],
+      p
+    )
+  )
+}
+
+function ramp(u,r=.15){
+
+  const v = clamp(u)
+
+  return (
+    v<r
+      ? v*v/(2*r)
+      : v>1-r
+        ? 1-r-(1-v)*(1-v)/(2*r)
+        : v-r/2
+  )/(1-r)
+}
+
+function invRamp(y,r){
+
+  const s = y*(1-r)
+
+  return s<r/2
+    ? sqrt(2*r*s)
+    : s>1-1.5*r
+      ? 1-sqrt(2*r*(1-r-s))
+      : s+r/2
+}
+
+function flow(i,time){
+
+  const delay = [0,.32,.16][i]
+
+  const poured = ramp((time-4)/5)
+
+  const arrived = ramp((time-4.21)/5)
+
+  const filtered = ramp(
+    (time-4.85-delay)/11.15,
+    .22
+  )
+
+  const bowl = max(0,arrived-filtered)
+
+  const height = 76*Math.cbrt(bowl)
+
+  const count = 38
+
+  let level = 0
+  let drops = []
+
+  for(let j=0;j<count;j++){
+
+    const release =
+      4.85+
+      delay+
+      11.15*invRamp((j+.5)/count,.22)
+
+    const age = time-release
+
+    level += smooth(.30,.41,age)/count
+
+    if(age>-.22 && age<.8){
+      drops.push([age,j])
+    }
+  }
+
+  level *= i===2 ? .94 : .99
+
+  const waterY =
+    381-(32*level+10*level*level)
+
+  const radius =
+    66-.49*(381-waterY)
+
+  return {
+    poured,
+    arrived,
+    filtered,
+    bowl,
+    height,
+    drops,
+    level,
+    waterY,
+    radius,
+    delay
+  }
+}
+
+// ====================================================
+// 8. CONICAL COLLECTION FLASK
+// ====================================================
+
+const flaskShape =
+  'M113 223 L113 271 Q113 280 108 290 L70 366 Q61 384 78 389 C100 396 180 396 202 389 Q219 384 210 366 L172 290 Q167 280 167 271 L167 223 Z'
+
+const flaskInner =
+  'M117 221 L117 272 Q117 282 111 293 L74 368 Q68 380 80 383 Q140 395 200 383 Q212 380 206 368 L169 293 Q163 282 163 272 L163 221Z'
+
+function backFlask(){
+
+  path(
+    flaskShape,
+    glass(68,212),
+    dark ? .29 : .24,
+    blend(metal,base,.16),
+    1.65
+  )
+
+  lip(140,223,29.6,5.5)
+
+  disk(
+    140,381,67,10,
+    glass(73,207),
+    .35,rgb(metal),1.4
+  )
+
+  stroke(
+    'M116 229 L116 273 Q116 281 110 293 L74 365 M164 229 L164 273 Q164 281 170 293 L206 365',
+    bright,2,.85
+  )
+}
+
+// Animate droplets falling into the collection flask.
+
+function drip(i,time,F){
+
+  const kind = i===1 ? 1 : 0
+
+  const color = kind ? cream : water
+
+  const {
+    level,
+    waterY:y,
+    radius:r,
+    drops
+  } = F
+
+  crop(flaskInner)
+
+  if(level>0){
+
+    const op = smooth(0,.019,level)
+
+    box(
+      65,y,150,58,
+      liquid(kind,68,212),
+      op*(kind ? .99 : .79)
+    )
+
+    box(
+      65,y,150,58,
+      along(y,391,[
+        [0,'transparent'],
+        [.78,blend(color,metal,.58)],
+        [1,bright]
+      ]),
+      op*.24
+    )
+
+    surface(
+      kind,
+      140,y,r,
+      8*op,
+      op
+    )
+
+    if(kind===0){
+
+      stroke(
+        'M84 381 Q140 392 196 381',
+        bright,1.25,.77*op
+      )
+
+      stroke(
+        'M90 378 Q123 383 151 380',
+        bright,1.6,.28*op
+      )
+    }
+  }
+
+  for(const [age,j] of drops){
+
+    if(age<0){
+
+      // Droplet forming at the funnel tip.
+
+      const p = unit(-.22,0,age)
+
+      disk(
+        140,
+        285+p*3,
+        3.8*p,
+        5.3*p,
+        liquid(kind,136,144),
+        .93,
+        blend(metal,color,.38),
+        .55
+      )
+
+    }else if(age<.35){
+
+      // Falling droplet with acceleration.
+
+      const u = age/.35
+
+      const dy =
+        286+(y-286)*(.083*u+.917*u*u)
+
+      place(140,dy)
+
+      c.scale(1,1+u*.24)
+
+      path(
+        'M0 -6 Q1 -4 3 -1 C6 6 -6 6 -3 -1 Q-1 -4 0 -6Z',
+        liquid(kind,-4,4),
+        1,
+        blend(color,metal,.57),
+        .85
+      )
+
+      disk(-1.6,.4,.96,1.6,bright,.96)
+
+      done()
+
+    }else{
+
+      // Ripple after impact.
+
+      const u = unit(.35,.8,age)
+
+      disk(
+        140,y,
+        3+u*32,
+        .8+u*5.1,
+        null,
+        .93*(1-u),
+        bright,
+        1.35
+      )
+
+      disk(
+        140,y,
+        2+u*26,
+        .3+u*4,
+        null,
+        .46*(1-u),
+        rgb(metal),
+        .9
+      )
+
+      if(u<.5){
+
+        for(const v of [-1,1]){
+
+          disk(
+            140+v*(1+24*u),
+            y-8*sin(u*TAU),
+            1.3-u,
+            1.6-u,
+            bright,
+            .88-1.3*u
+          )
+        }
+      }
+    }
+  }
+
+  done()
+}
+
+function frontFlask(){
+
+  const g = across(68,212,[
+    [0,rgb(metal)],
+    [.045,bright],
+    [.114,blend(ice,metal,.43)],
+    [.163,bright],
+    [.28,'transparent'],
+    [.72,'transparent'],
+    [.84,bright],
+    [.93,rgb(metal)],
+    [.967,bright],
+    [1,rgb(metal)]
+  ])
+
+  path(flaskShape,g,.32)
+
+  stroke(
+    'M113 226 L113 272 Q113 281 107 292 L69 368 Q63 384 78 389 C100 396 180 396 202 389 Q217 384 211 368 L173 292 Q167 281 167 272 L167 226',
+    blend(metal,base,.25),1.55,.96
+  )
+
+  stroke(
+    'M157 231 L157 272 Q157 282 165 297 L200 368 Q205 379 197 383',
+    bright,3.1,.74
+  )
+
+  stroke(
+    'M164 230 L164 274 Q164 283 170 294 L206 369',
+    rgb(metal),1,.58
+  )
+
+  path(
+    'M118 233 L125 233 L125 272 Q125 283 120 296 L90 365 Q83 380 90 385 Q74 380 82 364 L113 294 Q118 282 118 272Z',
+    bright,
+    dark ? .34 : .68
+  )
+
+  stroke(
+    'M115 281 Q111 293 106 302 L75 367',
+    bright,1.7,.97
+  )
+
+  stroke(
+    'M74 382 C91 393 189 393 206 382',
+    blend(hi,ice,.42),3,.8
+  )
+
+  stroke(
+    'M81 388 C110 395 170 395 199 388',
+    rgb(metal),1,.81
+  )
+
+  // Measurement markings.
+
+  for(let j=0;j<8;j++){
+
+    const y = 363-j*8
+    const x = 188-j*3.7
+
+    rule(
+      x,y,
+      x-(j%2 ? 8 : 15),
+      y+.9,
+      blend(metal,base,.13),
+      1.3,.92
+    )
+
+    rule(
+      x,y+1.2,
+      x-(j%2 ? 8 : 15),
+      y+2,
+      bright,.86,.79
+    )
+  }
+
+  lip(140,223,29.6,5.5,true)
+
+  stroke(
+    'M117 228 Q128 232 164 228',
+    bright,1.4,.77
+  )
+}
+
+// ====================================================
+// 9. ANIMATED FILTER PAPER
+// ====================================================
+
+function paper(i,time,F,lift){
+
+  const fit = smooth(.26,2.67,time)
+
+  const open = smooth(18,19.78,time)
+
+  const x = mix(
+    184,
+    140,
+    smooth(.43,.97,fit)
+  )
+
+  const y = mix(33,159,fit)-lift
+
+  const h = 78
+  const ry = 12+open*20
+
+  place(x,y)
+
+  const body =
+    'M-76 0 Q-73 6 0 79 Q73 6 76 0Z'
+
+  layer('paper',-78,-1,156,82,()=>{
+
+    path(
+      body,
+      across(-76,76,[
+        [0,blend(hi,metal,.34)],
+        [.23,blend(hi,metal,.08)],
+        [.32,bright],
+        [.56,blend(hi,metal,.14)],
+        [.81,blend(hi,metal,.27)],
+        [1,bright]
+      ]),
+      .99,
+      blend(metal,hi,.38),
+      1
+    )
+
+    crop(body)
+
+    c.drawImage(sheet,-76,0,152,96)
+
+    path(
+      'M-67 0 L0 80 L-23 0Z',
+      bright,.49
+    )
+
+    path(
+      'M22 0 L0 80 L56 0Z',
+      rgb(metal),.095
+    )
+
+    stroke(
+      'M-29 0 L0 80 M26 0 L0 80',
+      blend(metal,hi,.53),.74,.8
+    )
+
+    done()
+  })
+
+  crop(body)
+
+  if(F.arrived>0){
+
+    const wet = smooth(4.18,4.65,time)
+
+    const left = liquid(i,-65,65)
+
+    // Wetting of the filter paper.
+
+    box(
+      -75,
+      h-67*wet,
+      150,77,
+      blend(ice,metal,.19),
+      .37*wet
+    )
+
+    if(F.height>.2){
+
+      const r = F.height*.96
+
+      box(
+        -76,
+        h-F.height,
+        152,
+        F.height+2,
+        left,
+        (i===1 ? .96 : .72)*wet
+      )
+
+      surface(
+        i,0,
+        h-F.height,
+        r,
+        r*.135,
+        .93*wet
+      )
+
+      disk(
+        min(9,r*.25),
+        h-F.height,
+        min(r*.55,4+abs(sin(time*13))*9),
+        1+abs(sin(time*15)),
+        null,
+        .85*(1-smooth(9,9.3,time)),
+        bright,.9
+      )
+    }
+
+    // Sand is retained by the filter paper.
+
+    if(i===2){
+
+      const size = 29*Math.cbrt(F.arrived)
+
+      if(F.height>size){
+
+        for(let j=0;j<64;j++){
+
+          const [u,v,k,b] = seeds[j]
+
+          const f =
+            frac(u+time*(.26+b*.14))
+
+          const s =
+            mix(F.height,size,f)
+
+          disk(
+            (v-.5)*1.74*s,
+            h-s,
+            .7+k,
+            .6+b,
+            grainColor(u),
+            .91
+          )
+        }
+      }
+
+      crop(
+        'M-36 '+(h-size+3)+
+        ' Q-4 '+(h-size-7)+
+        ' 34 '+(h-size+3)+
+        ' L0 87Z'
+      )
+
+      c.globalAlpha =
+        1-smooth(.02,.52,open)
+
+      c.drawImage(
+        sandTile,
+        -40,h-size-5,
+        80,42
+      )
+
+      c.globalAlpha = 1
+
+      done()
+    }
+  }
+
+  done()
+
+  // Top opening and folds of the filter paper.
+
+  const inside = along(-ry,ry,[
+    [0,blend(hi,metal,.32)],
+    [.68,blend(hi,metal,.09)],
+    [1,bright]
+  ])
+
+  disk(
+    0,0,76,ry,
+    inside,1,
+    blend(metal,hi,.21),1
+  )
+
+  const aperture = new Path2D()
+
+  aperture.ellipse(0,0,75,ry,0,0,TAU)
+
+  crop(aperture)
+
+  c.drawImage(sheet,-79,-36,158,82)
+
+  path(
+    'M-70 -32 L0 9 L-32 -34Z',
+    bright,.55
+  )
+
+  path(
+    'M63 -33 L2 11 L39 -36Z',
+    rgb(metal),.14
+  )
+
+  for(let j=0;j<7;j++){
+
+    const th = .52+j*.91
+
+    rule(
+      0,4,
+      74*cos(th),
+      ry*sin(th),
+      rgb(metal),.7,.23
+    )
+  }
+
+  // Reveal residue in the final comparison.
+
+  if(i===2 && F.arrived>0 && open>0){
+
+    const r = 38*Math.cbrt(F.arrived)
+
+    const hh = ry*.6
+
+    const k = smooth(.18,.84,open)
+
+    const patch = new Path2D()
+
+    patch.ellipse(0,4,r,hh,0,0,TAU)
+
+    paint(patch,rgb(earth),k)
+
+    crop(patch)
+
+    c.globalAlpha = k
+
+    c.drawImage(
+      sandTile,
+      -43,-19,
+      86,48
+    )
+
+    c.globalAlpha = 1
+
+    disk(
+      -6,1,r,hh,
+      halo(-12,0,42,[
+        [0,bright],
+        [1,'transparent']
+      ]),
+      k*.19
+    )
+
+    done()
+
+    for(let j=0;j<76;j++){
+
+      const [u,v,z,b] = seeds[j]
+
+      disk(
+        cos(u*TAU)*r*(.95+v*.38),
+        3+sin(u*TAU)*hh*(.92+v*.36),
+        .4+1.5*z,
+        .4+b,
+        grainColor(v),
+        k
+      )
+    }
+  }
+
+  done()
+
+  disk(
+    0,0,75.4,ry,
+    null,.95,
+    bright,1.46
+  )
+
+  stroke(
+    'M-62 '+(-ry*.55)+
+    ' Q-69 '+(ry*.1)+
+    ' -47 '+(ry*.76),
+    bright,1.6,.9
+  )
+
+  done()
+}
+
+// ====================================================
+// 10. GLASS FUNNEL
+// ====================================================
+
+function funnel(i,time,F,lift){
+
+  const y = 154-lift
+
+  const open = smooth(18,19.78,time)
+
+  const h = 14+open*21
+
+  place(140,y)
+
+  const shape =
+    'M-86 0 L-10 84 Q-7 87 -7 94 L-7 131 Q-2 133 7 129 L7 94 Q7 87 10 84 L86 0Z'
+
+  path(
+    shape,
+    glass(-86,86),
+    dark ? .25 : .24,
+    blend(metal,base,.19),
+    1.35
+  )
+
+  lip(0,0,86,h)
+
+  box(
+    -6,90,12,40,
+    glass(-6,6),
+    .75,1
+  )
+
+  const inside =
+    smooth(
+      4.41+F.delay,
+      5.1+F.delay,
+      time
+    )*
+    (1-smooth(
+      15.88+F.delay,
+      16.4+F.delay,
+      time
+    ))
+
+  if(inside>0){
+
+    box(
+      -3.3,86,
+      6.6,
+      44*inside,
+      liquid(i===1 ? 1 : 0,-3.3,3.3),
+      .98,1.8
+    )
+
+    for(let j=0;j<3;j++){
+
+      const py =
+        94+frac(time*1.8+j*.33)*30
+
+      disk(
+        -1,py,
+        .83,1.9,
+        bright,
+        inside*.74
+      )
+    }
+  }
+
+  stroke(
+    'M-4 99 L-4 129',
+    bright,1.18,.82
+  )
+
+  stroke(
+    'M4 102 L4 129',
+    rgb(metal),.8,.76
+  )
+
+  stroke(
+    'M-7 131 Q-2 133 7 129',
+    rgb(metal),1.28,.92
+  )
+
+  done()
+
+  paper(i,time,F,lift)
+
+  place(140,y)
+
+  stroke(
+    'M-86 0 L-10 84 Q-7 87 -7 94 M86 0 L10 84 Q7 87 7 94',
+    blend(metal,base,.21),
+    1.45,.95
+  )
+
+  stroke(
+    'M-80 4 L-11 80 M81 2 L10 81',
+    bright,1.8,.88
+  )
+
+  path(
+    'M-73 9 L-62 13 L-9 83Z',
+    bright,.47
+  )
+
+  path(
+    'M69 10 L57 15 L9 83Z',
+    rgb(metal),.14
+  )
+
+  lip(0,0,86,h,true)
+
+  done()
+}
+
+// ====================================================
+// 11. GLASS BEAKER
+// ====================================================
+
+const beakerBody =
+  'M-91 0 L-91 86 Q-91 93 -83 94 Q-46 100 -7 94 Q3 93 3 86 L3 9 Q4 4 9 1 Q11 -2 0 -1Z'
+
+const beakerInside =
+  'M-88 0 L-88 86 Q-88 90 -81 91 Q-45 95 -7 91 Q0 90 0 86 L0 6 L7 0Z'
+
+function sampleBeaker(
+  i,
+  time,
+  angle,
+  fill,
+  stand=0,
+  beam=false
+){
+
+  const S = sin(angle)
+  const C = cos(angle)
+
+  const h = max(0,air*C-44*S)
+
+  path(
+    beakerBody,
+    glass(-91,3),
+    dark ? .37 : .27,
+    blend(metal,base,.23),
+    1.2
+  )
+
+  lip(-44,0,47.6,6.6)
+
+  disk(
+    -44,90,
+    43,5.3,
+    glass(-88,0),
+    .56,rgb(metal),1
+  )
+
+  if(fill>.00001){
+
+    crop(beakerInside)
+
+    // Keep the liquid surface horizontal while rotating.
+
+    c.rotate(-angle)
+
+    const left = max(
+      (-88-h*S)/max(.000001,C),
+      (h*C-depth)/max(.000001,S)
+    )
+
+    const right = 0
+
+    const r = (right-left)*.5
+
+    const shade = liquid(i,left,0)
+
+    const surfH =
+      min(6.4,r*.15)*max(.3,C)
+
+    const fade = i===2
+      ? smooth(0,.97,stand)
+      : 0
+
+    if(i===2){
+
+      box(
+        -150,h,
+        161,115,
+        liquid(0,left,0),
+        .78
+      )
+    }
+
+    box(
+      -150,h,
+      161,115,
+      shade,
+      (i===1 ? .99 : i===2 ? .74 : .7)*(1-fade)
+    )
+
+    surface(
+      i===2 && fade>.55 ? 0 : i,
+      -r,h,r,surfH,1
+    )
+
+    if(i===2){
+
+      // Suspended sand particles.
+
+      for(let j=0;j<355;j++){
+
+        const [u,v,z,b,f] = seeds[j]
+
+        const shift =
+          frac(u+time*.044*(b+.22))
+
+        const x = mix(-87,0,shift)
+
+        const x1 = mix(
+          x,
+          -86+84*u,
+          stand
+        )
+
+        const startY =
+          (mode===0 ? 2+v*86 : 22+v*66)+
+          1.09*sin(z*TAU+time*2)
+
+        const y = mix(
+          startY,
+          86+f*5,
+          min(1,stand*(1+z*.5))
+        )
+
+        const a = x1*C-y*S
+        const Y = x1*S+y*C
+
+        if(Y<h+.6 || Y>93 || a<left-.4){
+          continue
+        }
+
+        disk(
+          a,Y,
+          .46+.97*f,
+          .4+.78*z,
+          grainColor(b),
+          .95
+        )
+      }
+
+      // Sediment layer at the bottom.
+
+      if(stand>0){
+
+        const z = stand*7
+
+        c.drawImage(
+          sandTile,
+          -89,92-z,
+          90,z+2
+        )
+
+        disk(
+          -44,92-z,
+          44,4,
+          blend(earth,ochre,.54),
+          stand
+        )
+
+        for(let j=0;j<130;j++){
+
+          const [u,v,b,f] = seeds[j]
+
+          const w = sqrt(u)
+
+          disk(
+            -44+43*cos(v*TAU)*w,
+            92-z+4*sin(v*TAU)*w,
+            .39+.78*f,
+            .36+.65*b,
+            grainColor(b),
+            stand
+          )
+        }
+      }
+    }
+
+    if(beam){
+      shine(i,stand,time)
+    }
+
+    done()
+  }
+
+  // Front glass reflections.
+
+  path(
+    beakerBody,
+    across(-91,3,[
+      [0,rgb(metal)],
+      [.04,bright],
+      [.21,'transparent'],
+      [.74,'transparent'],
+      [.92,bright],
+      [1,rgb(metal)]
+    ]),
+    .42
+  )
+
+  stroke(
+    'M-91 0 L-91 86 Q-91 93 -83 94 Q-46 100 -7 94 Q3 93 3 86 L3 9 Q4 4 9 1',
+    blend(metal,base,.16),
+    1.3,.95
+  )
+
+  stroke(
+    'M-87 5 L-87 86 Q-87 90 -82 91 Q-45 96 -7 91 Q-1 90 -1 85 L-1 9',
+    bright,1,.96
+  )
+
+  path(
+    'M-83 9 L-77 10 L-77 84 Q-77 90 -81 90 Q-83 90 -83 85Z',
+    bright,
+    dark ? .42 : .71
+  )
+
+  stroke(
+    'M-73 16 L-73 73',
+    bright,1.1,.46
+  )
+
+  stroke(
+    'M-7 12 L-7 86',
+    bright,2.1,.69
+  )
+
+  stroke(
+    'M-3 14 L-3 81',
+    blend(metal,hi,.26),
+    .9,.65
+  )
+
+  // Beaker graduations.
+
+  for(let j=0;j<9;j++){
+
+    const y = 14+j*8
+
+    rule(
+      -13,y,
+      -13-(j%2 ? 6 : 12),
+      y+.95,
+      blend(metal,base,.19),
+      1,.95
+    )
+
+    rule(
+      -13,y+.85,
+      -13-(j%2 ? 6 : 12),
+      y+1.8,
+      bright,.62,.82
+    )
+  }
+
+  lip(-44,0,47.6,6.6,true)
+
+  stroke(
+    'M-7 4 Q2 -1 9 1 L3 8',
+    blend(metal,hi,.27),
+    1,.87
+  )
+
+  stroke(
+    'M-6 3 Q2 0 8 1',
+    bright,1,.92
+  )
+}
+
+// ====================================================
+// 12. ANIMATED POURING STREAM
+// ====================================================
+
+function pour(i,time,F){
+
+  if(time>=10.04){
+    return
+  }
+
+  const exit = smooth(9.22,10.03,time)
+
+  const angle =
+    lipAngle*smooth(3.08,4,time)+
+    tilt(F.poured)-
+    lipAngle-
+    .46*exit
+
+  const x =
+    95+
+    40*smooth(3,3.77,time)+
+    7*sin(angle)-
+    176*exit
+
+  const y =
+    16+
+    91*sin(angle)-
+    84*exit
+
+  place(x,y,1,angle)
+
+  sampleBeaker(i,time,angle,1-F.poured)
+
+  done()
+
+  const flight = .21
+
+  const head = unit(4,4+flight,time)
+  const tail = unit(9,9+flight,time)
+
+  if(head>tail){
+
+    const sx = x+5*cos(angle)
+    const sy = y+4*sin(angle)
+
+    const endX =
+      140+min(9,F.height*.24)
+
+    const endY =
+      237-F.height
+
+    const point = u => {
+
+      const vy = u*(.16+.84*u)
+
+      return [
+        sx+(endX-sx)*u+
+          .4*sin(u*11-19*time),
+
+        mix(sy,endY,vy)
+      ]
+    }
+
+    const width = u =>
+      (4.4-1.5*u)*
+      sqrt(
+        max(
+          0,
+          min(
+            unit(4,4.7,time-flight*u),
+            unit(9,8.3,time-flight*u)
+          )
+        )
+      )
+
+    const strip = new Path2D()
+    const center = new Path2D()
+    const edge = new Path2D()
+
+    for(let j=0;j<=30;j++){
+
+      const u = mix(tail,head,j/30)
+
+      const [X,Y] = point(u)
+
+      const w = width(u)
+
+      strip.lineTo(X-w,Y)
+      center.lineTo(X,Y)
+      edge.lineTo(X-w*.61,Y)
+    }
+
+    for(let j=30;j>=0;j--){
+
+      const u = mix(tail,head,j/30)
+
+      const [X,Y] = point(u)
+
+      strip.lineTo(X+width(u),Y)
+    }
+
+    strip.closePath()
+
+    const color = [
+      water,
+      cream,
+      interp(ochre,cream,.38)
+    ][i]
+
+    paint(
+      strip,
+      rgb(color),
+      .96,
+      blend(color,metal,.39),
+      .82
+    )
+
+    crop(strip)
+
+    paint(
+      center,
+      null,.42,
+      blend(color,hi,.45),
+      2.5
+    )
+
+    paint(
+      edge,
+      null,.95,
+      bright,
+      1.05
+    )
+
+    // Moving particles and reflections in the stream.
+
+    for(let j=0;j<15;j++){
+
+      const [u,v,z,b] = seeds[j]
+
+      const s = frac(u+time/flight)
+
+      const [X,Y] = point(s)
+
+      disk(
+        X+(v-.5)*width(s)*1.63,
+        Y,
+        .7+z*.47,
+        .96+b*1.25,
+        i===2 ? grainColor(b) : bright,
+        i===2 ? .86 : .49
+      )
+    }
+
+    done()
+
+    // Splashing at the liquid surface.
+
+    if(head===1){
+
+      const p = frac(time*3.3)
+
+      disk(
+        endX,
+        endY,
+        p*min(13,F.height*.4),
+        p*2.5,
+        null,
+        1-p,
+        bright,
+        1.33
+      )
+
+      for(let j=0;j<5;j++){
+
+        const u = frac(time*3.5+j*.2)
+
+        disk(
+          endX+
+            (j%2 ? -1 : 1)*
+            u*min(F.height*.6,9+j*2),
+
+          endY-1-sin(u*PI)*(4+j*1.6),
+
+          .98,1.25,
+
+          rgb(color),
+          1-u,
+
+          blend(color,metal,.3),
+          .48
+        )
+      }
+    }
+  }
+}
+
+// ====================================================
+// 13. MAGNIFIED FILTER PAPER FIBERS
+// ====================================================
+
+const pores = [-38,0,38]
+
+const bend = y =>
+  2.2*sin(y*.227)*
+  (1-smooth(10,25,abs(y)))
+
+function paperFibers(){
+
+  // Background cellulose fibers.
+
+  for(let j=0;j<24;j++){
+
+    const [u,v,z,k] = seeds[320+j]
+
+    const f = new Path2D()
+
+    f.moveTo(-68,19*u-10)
+
+    f.bezierCurveTo(
+      -29,29*v-15,
+      22,26*z-13,
+      68,21*k-10
+    )
+
+    paint(
+      f,null,.13,
+      blend(hi,metal,.43),
+      1.25+u
+    )
+
+    paint(f,null,.23,bright,.84)
+  }
+
+  // Visible paper fibers surrounding the pores.
+
+  for(let j=0;j<4;j++){
+
+    const a = -76+j*38+7.3
+    const b = a+23.4
+
+    const patch = new Path2D()
+
+    for(let y=-12;y<=12;y++){
+
+      patch.lineTo(
+        a+bend(y)+sin(y*3.8+j)*.85,
+        y
+      )
+    }
+
+    for(let y=12;y>=-12;y--){
+
+      patch.lineTo(
+        b+bend(y)+cos(y*2-j)*.86,
+        y
+      )
+    }
+
+    patch.closePath()
+
+    paint(
+      patch,
+      blend(cream,metal,.3),
+      .91,
+      blend(metal,hi,.29),
+      .7
+    )
+
+    crop(patch)
+
+    for(let k=0;k<34;k++){
+
+      const [u,v,z,q,w] = seeds[40*j+k]
+
+      const Y = 31*u-15
+
+      const f = new Path2D()
+
+      f.moveTo(a-7,Y)
+
+      f.bezierCurveTo(
+        a+6,Y-20*v+10,
+        b-9,Y-20*z+10,
+        b+7,Y+22*q-11
+      )
+
+      paint(
+        f,null,.7,
+        blend(metal,hi,.28),
+        3.3+w*.6
+      )
+
+      paint(
+        f,null,.96,
+        blend(cream,metal,.15*v),
+        2.62
+      )
+
+      paint(f,null,.8,bright,.8)
+    }
+
+    done()
+
+    for(let k=0;k<17;k++){
+
+      const [u,v,z] = seeds[190+j*17+k]
+
+      const y =
+        (k%2 ? 1 : -1)*(10+u*2.25)
+
+      const x = a+v*18
+
+      rule(
+        x,y,
+        x+2+z*6,
+        y+u*5-2.6,
+        blend(metal,hi,z*.5+.36),
+        .84,.77
+      )
+    }
+  }
+}
+
+// ====================================================
+// 14. MAGNIFYING LENS AND PARTICLE ANIMATION
+// ====================================================
+
+function lens(
+  i,
+  time,
+  amount,
+  filter,
+  stand=0
+){
+
+  if(amount<=.001){
+    return
+  }
+
+  const center = filter ? 74 : 76
+
+  const r = filter ? 62 : 63
+
+  place(140,center,amount)
+
+  // Pointer from magnified view to sample.
+
+  stroke(
+    filter
+      ? 'M-18 55 L0 84 L18 55'
+      : 'M-18 55 L0 87 L18 55',
+    blend(metal,base,.16),
+    1.8,.84
+  )
+
+  path(
+    filter
+      ? 'M-18 55 L0 84 L18 55Z'
+      : 'M-18 55 L0 87 L18 55Z',
+    rgb(ice),
+    .94
+  )
+
+  disk(
+    0,0,
+    r+2,r+2,
+    steel(-r,r*2),
+    1,
+    blend(metal,base,.14),
+    1
+  )
+
+  const region = new Path2D()
+
+  region.arc(0,0,r-1,0,TAU)
+
+  crop(region)
+
+  const cell = interp(
+    ice,metal,
+    dark ? .38 : .12
+  )
+
+  const sample = i===1
+    ? interp(cream,metal,.14)
+    : i===2
+      ? interp(ice,ochre,.2*(1-stand))
+      : cell
+
+  box(
+    -r,-r,
+    2*r,2*r,
+
+    filter
+      ? along(-r,r,[
+          [0,rgb(sample)],
+          [.45,blend(sample,hi,.34)],
+          [.59,rgb(cell)],
+          [1,blend(cell,hi,.64)]
+        ])
+      : rgb(sample)
+  )
+
+  if(filter){
+
+    layer(
+      'fibers',
+      -68,-18,
+      136,36,
+      paperFibers
+    )
+
+    const tint = blend(water,metal,.43)
+
+    // Downward movement of water through the pores.
+
+    for(let j=0;j<9;j++){
+
+      const y =
+        frac(
+          time*.52+
+          Math.floor(j/3)/3+
+          (j%3)*.12
+        )*138-69
+
+      if(i===2 && y<-8){
+        continue
+      }
+
+      const x = pores[j%3]+bend(y)
+
+      rule(
+        x,y,
+        x-bend(y)+bend(y-8),
+        y-8,
+        tint,1.35,.55
+      )
+
+      rule(
+        x-3.2,y-3.4,
+        x,y,
+        tint,1.35,.62
+      )
+
+      rule(
+        x+3.2,y-3.4,
+        x,y,
+        tint,1.35,.62
+      )
+    }
+  }
+
+  const qty = i===0
+    ? 54
+    : i===1
+      ? 18
+      : filter ? 4 : 11
+
+  for(let j=0;j<qty;j++){
+
+    const [u,v,z,b,k] = seeds[91+j]
+
+    let x,y
+
+    if(filter){
+
+      const cycle = frac(
+        time*(.35+.027*(j%3))+
+        (Math.floor(j/3)+.32*v)/(qty/3)+
+        .186*(j%3)
+      )
+
+      y = -70+cycle*140
+
+      x =
+        pores[j%3]+
+        bend(y)+
+        sin(TAU*(cycle+u))*
+        (i===0 ? 4 : .94)
+
+      x += smooth(13,48,abs(y))*28*(z-.5)
+
+      // Sand is too large to pass through the paper.
+
+      if(i===2){
+
+        x = [-36,0,34,-18][j]
+
+        y = mix(
+          -72,
+          [-28,-27,-26,-51][j],
+          smooth(
+            10.05+j*.27,
+            11.27+j*.43,
+            time
+          )
+        )
+      }
+
+    }else{
+
+      // Particle motion before filtration.
+
+      x =
+        (u-.5)*120+
+        3*sin(time*1.55+b*TAU)
+
+      y =
+        (v-.5)*118+
+        3*cos(time*1.24+z*TAU)
+
+      if(i===2){
+        y += 147*stand*(.88+k*.45)
+      }
+    }
+
+    if(i===2){
+
+      // Irregular sand grain geometry.
+
+      const size = filter
+        ? 14.4+2*z
+        : 9.6+5*k
+
+      place(x,y,1,j*.93)
+
+      const rock = new Path2D()
+
+      for(let m=0;m<10;m++){
+
+        const a = m*TAU/10
+
+        const R =
+          size*(.8+.28*seeds[j*12+m][0])
+
+        rock.lineTo(
+          cos(a)*R,
+          sin(a)*R
+        )
+      }
+
+      rock.closePath()
+
+      paint(
+        rock,
+        grainColor(b),
+        1,
+        rgb(earth),
+        1
+      )
+
+      crop(rock)
+
+      c.drawImage(
+        sandTile,
+        j*8,3,
+        43,43,
+        -size,-size,
+        2*size,2*size
+      )
+
+      box(
+        -size,-size,
+        2*size,2*size,
+        along(-size,size,[
+          [0,bright],
+          [.44,'transparent'],
+          [1,rgb(earth)]
+        ]),
+        .56
+      )
+
+      done()
+      done()
+
+    }else{
+
+      // Dissolved salt ions or colloidal milk droplets.
+
+      const R = i===1
+        ? 3.25+1.6*k
+        : 1.35+.68*b
+
+      const tone = i===1
+        ? interp(cream,ochre,.32)
+        : j%2
+          ? interp(cyan,lo,.31)
+          : interp(water,metal,.54)
+
+      disk(
+        x,y,R,R,
+
+        halo(
+          x-R*.32,
+          y-R*.35,
+          R*1.33,
+          [
+            [0,bright],
+            [.45,rgb(tone)],
+            [1,blend(tone,metal,.4)]
+          ]
+        ),
+
+        .97,
+        blend(tone,metal,.63),
+        .67
+      )
+
+      if(i===1){
+
+        disk(
+          x-R*.34,
+          y-R*.32,
+          R*.22,
+          R*.2,
+          bright,
+          .95
+        )
+      }
+    }
+  }
+
+  // Lens highlights.
+
+  stroke(
+    'M-49 -20 Q-39 -48 -12 -52',
+    bright,3.2,.74
+  )
+
+  stroke(
+    'M35 42 Q46 34 51 20',
+    bright,2,.63
+  )
+
+  done()
+
+  disk(
+    0,0,
+    r-1,r-1,
+    null,.79,
+    bright,1.7
+  )
+
+  done()
+}
+
+// ====================================================
+// 15. COMPLETE FILTRATION SCENE
+// ====================================================
+
+function filterScene(i,time){
+
+  // Raise the funnels during the final comparison.
+
+  const lift =
+    smooth(17.25,19.3,time)*88
+
+  const F = flow(i,time)
+
+  if(lift===0){
+
+    layer(
+      'station',
+      0,36,
+      280,376,
+      ()=>{
+        apparatusBack()
+        clampBack(197)
+        backFlask()
+      }
+    )
+
+  }else{
+
+    layer(
+      'stand',
+      0,36,
+      280,376,
+      apparatusBack
+    )
+
+    clampBack(197-lift)
+
+    layer(
+      'rear',
+      57,213,
+      166,190,
+      backFlask
+    )
+  }
+
+  funnel(i,time,F,lift)
+
+  pour(i,time,F)
+
+  place(0,-lift)
+
+  layer(
+    'ring',
+    84,192,
+    112,19,
+    ()=>clampFront(197)
+  )
+
+  done()
+
+  drip(i,time,F)
+
+  layer(
+    'front',
+    57,213,
+    166,190,
+    frontFlask
+  )
+
+  // Magnified filter paper during drainage.
+
+  lens(
+    i,
+    time,
+
+    smooth(10,10.59,time)*
+      (1-smooth(17,17.48,time)),
+
+    true
+  )
+}
+
+// ====================================================
+// 16. TYNDALL EFFECT AND LIGHT SCATTERING
+// ====================================================
+
+function shine(i,stand,time){
+
+  // No visible side-scattered beam in a true solution.
+
+  if(!i){
+    return
+  }
+
+  const a = smooth(.15,.82,time)
+
+  const spread = i===1 ? 6 : 16
+
+  // Draw several translucent layers for the laser glow.
+
+  for(let j=0;j<12;j++){
+
+    const w =
+      1.2+spread*j/12
+
+    const g = across(-88,0,[
+      [0,rgb(laser)],
+
+      [
+        i===1 ? .8 : .36,
+        blend(laser,hi,.15)
+      ],
+
+      [
+        1,
+        i===1 ? rgb(laser) : 'transparent'
+      ]
+    ])
+
+    rule(
+      -88,50,
+      -.1,50,
+
+      g,w,
+
+      a*
+      (i===1 ? .14 : .073)*
+      (1-j/13)
+    )
+  }
+
+  const spot = interp(laser,hi,.21)
+
+  // Tiny scattered light points.
+
+  for(let j=0;j<52;j++){
+
+    const [u,v,k] = seeds[j]
+
+    const x =
+      -88+u*(i===1 ? 87 : 52)
+
+    disk(
+      x,
+
+      50+
+        (v-.5)*spread*2.4+
+        .44*sin(k*TAU+time),
+
+      .34,.34,
+
+      rgb(spot),
+
+      .71*a*(1-u*.65)
+    )
+  }
+
+  if(i===1){
+
+    rule(
+      -88,50,
+      0,50,
+
+      blend(laser,hi,.29),
+
+      .86,
+      .81*a
+    )
+
+  }else{
+
+    sheen(
+      -85,50,
+      34,18,
+      rgb(laser),
+      .78*a
+    )
+  }
+}
+
+// ====================================================
+// 17. MIXING, SEDIMENTATION AND LIGHT EXPERIMENTS
+// ====================================================
+
+function regularScene(i,time){
+
+  const stand = mode===2
+    ? smooth(.35,7.34,time)
+    : 0
+
+  const beam = mode===3
+
+  sheen(
+    138,386,
+    136,16,
+    shadow,
+    dark ? .84 : .29
+  )
+
+  place(242,160,2.32)
+
+  sampleBeaker(
+    i,time,
+    0,1,
+    stand,
+    beam
+  )
+
+  done()
+
+  if(beam){
+
+    const a = smooth(.15,.82,time)
+
+    // Laser emitter.
+
+    box(
+      1,265,
+      22,22,
+
+      along(265,287,[
+        [0,rgb(metal)],
+        [.3,blend(metal,hi,.7)],
+        [.48,rgb(metal)],
+        [1,shadow]
+      ]),
+
+      1,3
+    )
+
+    box(
+      22,269,
+      6,14,
+      rgb(metal),
+      1,1
+    )
+
+    // Screen on opposite side.
+
+    box(
+      265,247,
+      6,58,
+      steel(265,6),
+      1,2
+    )
+
+    rule(
+      28,276,
+      38,276,
+      rgb(laser),
+      2.7,a
+    )
+
+    const out = [1,.46,.02][i]*a
+
+    rule(
+      250,276,
+      265,276,
+      rgb(laser),
+      2.7,out
+    )
+
+    for(const x of [30,37,248,265]){
+
+      const k = x<150 ? a : out
+
+      sheen(
+        x,276,
+        12,14,
+        rgb(laser),
+        k*.75
+      )
+
+      disk(
+        x,276,
+        2,3,
+        blend(laser,hi,.2),
+        k
+      )
+    }
+  }
+
+  lens(i,time,1,false,stand)
+}
+
+// ====================================================
+// 18. EDUCATIONAL OBSERVATIONS
+// ====================================================
+
+const filterResults = [
+
+  [
+    ['Dissolved ions','Below 1 nm'],
+    ['Milk droplets','1–1,000 nm'],
+    ['Sand grains','Above 1,000 nm']
+  ],
+
+  [
+    ['Clear liquid','Dissolved salt'],
+    ['Cloudy liquid','Dispersed droplets'],
+    ['Grainy liquid','Suspended sand']
+  ],
+
+  [
+    ['Salt ions pass','Clear filtrate'],
+    ['Milk droplets pass','Cloudy filtrate'],
+    ['Sand stays behind','Water passes through']
+  ],
+
+  [
+    ['Clear salt water','No visible residue'],
+    ['Cloudy filtrate','No visible residue'],
+    ['Clear water','Sand on the paper']
+  ]
+
+]
+
+const observations = [
+
+  [
+    ['Dissolved ions','Below 1 nm'],
+    ['Dispersed droplets','1–1,000 nm'],
+    ['Suspended grains','Above 1,000 nm']
+  ],
+
+  [
+    ['Salt stays dissolved','Clear throughout'],
+    ['Droplets stay dispersed','Cloudy throughout'],
+    ['Sand settles','Sediment at the bottom']
+  ],
+
+  [
+    ['No visible path','Light passes through'],
+    ['Visible beam','Tyndall effect'],
+    ['Strong scattering','Beam fades in the mixture']
+  ]
+
+]
+
+function stepAt(x){
+
+  const n =
+    stopAt<20 && x===stopAt
+      ? x-.001
+      : x
+
+  return n<3
+    ? 0
+    : n<10
+      ? 1
+      : n<17
+        ? 2
+        : 3
+}
+
+function describe(){
+
+  const stage = stepAt(t)
+
+  const p = mode ? 4+mode : stage
+
+  if(phase===p){
+    return
+  }
+
+  phase = p
+
+  const values = mode
+    ? observations[mode-1]
+    : filterResults[stage]
+
+  values.forEach(([result,detail],j)=>{
+
+    results[j].textContent = result
+    details[j].textContent = detail
+
+  })
+
+  modes.forEach((b,j)=>{
+
+    b.setAttribute(
+      'aria-pressed',
+      mode===j
+    )
+
+  })
+
+  stepKeys.forEach((b,j)=>{
+
+    b.setAttribute(
+      'aria-pressed',
+      j===stage
+    )
+
+  })
+
+  q('.steps').hidden = mode!==0
+
+  q('.note').textContent = mode===0
+    ? [
+        'Ordinary filter paper · Typical particle diameters',
+
+        'Liquid enters the paper cone · Time compressed',
+
+        'Magnified filter paper · Particle sizes exaggerated',
+
+        'Filtrate in the flasks · Residue on the paper'
+
+      ][stage]
+
+    : [
+        'Typical particle diameters · 1 nm = one billionth of a meter · Sizes exaggerated',
+
+        'Magnified particles · Settling time compressed',
+
+        'Side view of a narrow light beam · Magnified particles'
+
+      ][mode-1]
+
+  q('[role=status]').textContent =
+
+    (
+      mode
+        ? modes[mode].textContent.trim()
+        : stepKeys[stage].textContent.trim()
+    )+
+
+    '. '+
+
+    values.map((row,j)=>
+
+      sections[j].querySelector('h3').textContent+
+      ', '+
+      row.join(', ')
+
+    ).join('. ')
+}
+
+// ====================================================
+// 19. ANIMATION RENDERER
+// ====================================================
+
+function fmt(time){
+
+  return '0:'+
+    String(Math.floor(time)).padStart(2,'0')
+}
+
+function render(){
+
+  const total = durations[mode]
+
+  describe()
+
+  if(+timeline.max!==total){
+    timeline.max = total
+  }
+
+  if(abs(timeline.valueAsNumber-t)>.024){
+    timeline.value = String(t)
+  }
+
+  const label =
+    fmt(t)+' / '+fmt(total)
+
+  if(clock.textContent!==label){
+    clock.textContent = label
+  }
+
+  const text = playing
+    ? 'Pause'
+    : t>=total
+      ? 'Replay'
+      : t===0
+        ? 'Play'
+        : 'Resume'
+
+  if(play.textContent!==text){
+    play.textContent = text
+  }
+
+  contexts.forEach((ctx,i)=>{
+
+    if(!screens[i].getClientRects().length){
+      return
+    }
+
+    c = ctx
+
+    density = screens[i].width/280
+
+    c.setTransform(
+      density,0,
+      0,density,
+      0,0
+    )
+
+    c.clearRect(0,0,280,412)
+
+    c.lineCap = 'round'
+    c.lineJoin = 'round'
+    c.globalAlpha = 1
+
+    if(mode===0){
+
+      filterScene(i,t)
+
+    }else{
+
+      regularScene(i,t)
+    }
+
+  })
+}
+
+// ====================================================
+// 20. ANIMATION TIMELINE
+// ====================================================
+
+function start(){
+
+  if(
+    playing &&
+    visible &&
+    !document.hidden &&
+    !raf &&
+    root.isConnected
+  ){
+
+    raf = requestAnimationFrame(tick)
+  }
+}
+
+function tick(now){
+
+  raf = 0
+
+  if(
+    !playing ||
+    !visible ||
+    document.hidden ||
+    !root.isConnected
+  ){
+
+    last = null
+    return
+  }
+
+  // Limit the rendering rate to reduce CPU usage.
+
+  if(
+    last!==null &&
+    now-last<1000/36
+  ){
+
+    start()
+    return
+  }
+
+  if(last!==null){
+
+    t = min(
+      stopAt,
+
+      t+max(
+        0,
+        min(.13,(now-last)/1000)
+      )
+    )
+  }
+
+  last = now
+
+  if(t>=stopAt){
+
+    playing = false
+    last = null
+  }
+
+  render()
+  start()
+}
+
+function change(){
+
+  last = null
+
+  render()
+  start()
+}
+
+function focusSample(){
+
+  q('.samples').dataset.view = view.value
+
+  sections.forEach((node,i)=>{
+
+    node.classList.toggle(
+      'focused',
+      view.value===String(i)
+    )
+
+  })
+}
+
+// ====================================================
+// 21. EXPERIMENT BUTTONS
+// ====================================================
+
+modes.forEach((key,j)=>{
+
+  key.onclick = ()=>{
+
+    mode = j
+
+    t = 0
+
+    stopAt = durations[j]
+
+    playing = true
+
+    change()
+  }
+})
+
+// Each numbered button plays one filtration step.
+
+stepKeys.forEach((key,j)=>{
+
+  key.onclick = ()=>{
+
+    mode = 0
+
+    t = times[j]
+
+    stopAt = times[j+1]
+
+    playing = true
+
+    change()
+  }
+})
+
+// Draggable animation progress slider.
+
+timeline.oninput = ()=>{
+
+  t = timeline.valueAsNumber
+
+  playing = false
+
+  stopAt = durations[mode]
+
+  change()
+}
+
+// Play, pause, resume and replay.
+
+play.onclick = ()=>{
+
+  if(playing){
+
+    playing = false
+
+  }else{
+
+    if(t>=durations[mode]){
+      t = 0
+    }
+
+    if(t>=stopAt){
+      stopAt = durations[mode]
+    }
+
+    playing = true
+  }
+
+  change()
+}
+
+// Mobile sample selector.
+
+view.onchange = ()=>{
+
+  focusSample()
+
+  change()
+}
+
+// ====================================================
+// 22. INITIALIZATION AND RESPONSIVE CANVAS
+// ====================================================
+
+palette()
+
+// Pause animation when the simulation leaves the screen.
+
+if('IntersectionObserver' in window){
+
+  visible = false
+
+  new IntersectionObserver(entries=>{
+
+    visible = entries[0].isIntersecting
+
+    last = null
+
+    start()
+
+  },{
+    threshold:0
+  }).observe(q('.samples'))
+}
+
+// Pause rendering when the browser tab is hidden.
+
+document.addEventListener('visibilitychange',()=>{
+
+  last = null
+
+  start()
+})
+
+// Update colors when the system theme changes.
+
+function recolor(){
+
+  palette()
+
+  render()
+}
+
+matchMedia(
+  '(prefers-color-scheme: dark)'
+).addEventListener(
+  'change',
+  recolor
+)
+
+new MutationObserver(
+  recolor
+).observe(
+  document.documentElement,
+  {
+    attributes:true,
+    attributeFilter:[
+      'data-theme',
+      'class',
+      'style'
+    ]
+  }
+)
+
+// High-resolution canvas rendering for different screens.
+
+const resize = new ResizeObserver(()=>{
+
+  screens.forEach(el=>{
+
+    if(el.clientWidth===0){
+      return
+    }
+
+    const ratio = min(
+      3,
+
+      max(
+        el.clientWidth<145 ? 1 : 2,
+
+        Math.ceil(
+          el.clientWidth*
+          window.devicePixelRatio/280
+        )
+      )
+    )
+
+    if(el.width!==280*ratio){
+
+      el.width = 280*ratio
+
+      el.height = 412*ratio
+    }
+
+  })
+
+  render()
+})
+
+resize.observe(root)
+
+// Respect the user's reduced-motion preference.
+
+playing = !matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches
+
+focusSample()
+
+change()
+
+})()
+</script>
+
+<footer>
+  Time is compressed. The magnified views exaggerate
+  particle sizes. Select a numbered step to play it once.
+</footer>
+
+</main>
+
+</body>
+</html>
